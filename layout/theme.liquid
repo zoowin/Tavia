@@ -17,18 +17,27 @@
       {%- endunless -%}
     {%- endunless -%}
 
+    {%- assign storefront_title = page_title -%}
+    {%- assign storefront_description = page_description -%}
+    {%- if request.page_type == 'article' -%}
+      {%- capture journal_title -%}{%- render 'tavia-journal-article', entry: article, field: 'title' -%}{%- endcapture -%}
+      {%- capture journal_excerpt -%}{%- render 'tavia-journal-article', entry: article, field: 'excerpt' -%}{%- endcapture -%}
+      {%- assign storefront_title = journal_title | default: page_title -%}
+      {%- assign storefront_description = journal_excerpt | default: page_description -%}
+    {%- endif -%}
+
     <title>
-      {{ page_title }}
+      {{ storefront_title }}
       {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
       {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
-      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+      {%- unless storefront_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
     </title>
 
-    {% if page_description %}
-      <meta name="description" content="{{ page_description | escape }}">
+    {% if storefront_description %}
+      <meta name="description" content="{{ storefront_description | escape }}">
     {% endif %}
 
-    {% render 'meta-tags' %}
+    {% render 'meta-tags', title: storefront_title, description: storefront_description %}
 
     <script type="module">
       import * as StandardEvents from 'https://cdn.shopify.com/storefront/standard-events.js';

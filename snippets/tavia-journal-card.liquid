@@ -7,9 +7,12 @@
   @param {string} [link_label] - Editable reading link text.
   @param {boolean} [eager_image] - Load the first cover eagerly.
 {% enddoc %}
+{%- capture journal_title -%}{%- render 'tavia-journal-article', entry: entry, field: 'title' -%}{%- endcapture -%}
+{%- capture journal_excerpt -%}{%- render 'tavia-journal-article', entry: entry, field: 'excerpt' -%}{%- endcapture -%}
 {%- liquid
   assign card_heading_tag = heading_tag | default: 'h2'
-  assign card_excerpt = entry.excerpt | strip_html | strip
+  assign card_title = journal_title | default: entry.title
+  assign card_excerpt = journal_excerpt | default: entry.excerpt | strip_html | strip
   if card_excerpt == blank
     assign card_excerpt = entry.content | strip_html | truncatewords: 28
   endif
@@ -17,7 +20,7 @@
   if eager_image
     assign image_loading = 'eager'
   endif
-  assign cover_alt = entry.image.alt | default: entry.title
+  assign cover_alt = entry.image.alt | default: card_title
 -%}
 <article class="tavia-journal-card">
   {%- if show_image and entry.image -%}
@@ -32,8 +35,8 @@
         {%- if show_author -%}<span>{{ entry.author | escape }}</span>{%- endif -%}
       </div>
     {%- endif -%}
-    <{{ card_heading_tag }} class="tavia-journal-card__title"><a href="{{ entry.url }}">{{ entry.title | escape }}</a></{{ card_heading_tag }}>
+    <{{ card_heading_tag }} class="tavia-journal-card__title"><a href="{{ entry.url }}">{{ card_title | escape }}</a></{{ card_heading_tag }}>
     {%- if card_excerpt != blank -%}<p class="tavia-journal-card__excerpt">{{ card_excerpt | escape }}</p>{%- endif -%}
-    {%- if link_label != blank -%}<a class="tavia-journal__text-link" href="{{ entry.url }}" aria-label="{{ 'blogs.article.read_more_title' | t: title: entry.title | escape }}">{{ link_label | escape }} <span aria-hidden="true">↗</span></a>{%- endif -%}
+    {%- if link_label != blank -%}<a class="tavia-journal__text-link" href="{{ entry.url }}" aria-label="{{ 'blogs.article.read_more_title' | t: title: card_title | escape }}">{{ link_label | escape }} <span aria-hidden="true">↗</span></a>{%- endif -%}
   </div>
 </article>

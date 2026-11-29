@@ -1,0 +1,133 @@
+{% doc %}
+  @param {article} entry - Journal article being displayed.
+  @param {string} [field] - Return the title or excerpt override. Omit to render the article body override.
+{% enddoc %}
+{%- if entry.url contains '/blogs/news/' -%}
+{%- assign article_slug = entry.handle | split: '/' | last -%}
+{%- if field == 'title' or field == 'excerpt' -%}
+  {%- if article_slug == 'oasis-halo-vs-cove-vs-loom-how-to-choose-tavia-lab' -%}
+    {%- if field == 'title' -%}
+      {{- 'tavia.journal.oasis_title' | t -}}
+    {%- else -%}
+      {{- 'tavia.journal.oasis_excerpt' | t -}}
+    {%- endif -%}
+  {%- endif -%}
+{%- else -%}
+  {%- case article_slug -%}
+    {%- when 'find-your-tavia-a-guide-to-atlas-oasis-vector-and-orbit' -%}
+      <p>A sculptural slip-on and a lace-up sneaker can both belong to TAVIA LAB, but they offer different starting points. The collection brings new manufacturing approaches into everyday objects through visible structure, distinctive shapes and considered details.</p>
+      <p>For footwear, start with three questions: How much of the structure do you want to show? Do you prefer an open back or a covered heel? And do you want laces to adjust?</p>
+      <p>Here is how the four footwear collections fit together, with a look at MODULE for the spaces beyond your shoe rack.</p>
+
+      <h2>ATLAS / Future Motion: let the shape lead</h2>
+      <p>Start with <a href="https://www.tavialab.com/collections/atlas">ATLAS</a> if the silhouette is what first draws you to a shoe. In the current collection, <a href="https://www.tavialab.com/products/atlas-wave-sculpted-sole-knit-slip-on">Atlas Wave</a> brings sweeping contours and wave-like openings to a lace-free form. Its sculpted sole makes the side profile as distinctive as the view from above.</p>
+      <p>Wave works as a focal point in an otherwise simple outfit. Try relaxed trousers and a plain top, leaving the outline visible at the hem. Choose this direction when you want the printed structure to be a prominent part of what you wear.</p>
+
+      <h2>OASIS / Reset: choose your level of coverage</h2>
+      <p><a href="https://www.tavialab.com/collections/oasis">OASIS</a> brings open-back shapes to slower moments: getting ready at home, changing out of your daytime shoes or putting together a relaxed outfit. The choice within the collection is largely about the front of the shoe.</p>
+      <ul>
+      <li><a href="https://www.tavialab.com/products/oasis-halo-open-knit-slide">Oasis Halo</a> has a broad opening that leaves your toes exposed.</li>
+      <li><a href="https://www.tavialab.com/products/oasis-loom-closed-toe-knit-mule">Oasis Loom</a> covers the toes and keeps the heel open in a low-profile mule shape.</li>
+      </ul>
+
+      <p>Both keep the heel open for easy entry and show the printed lattice. Pick the amount of toe coverage you like first, then compare the overall shape with the clothes you already reach for.</p>
+
+      <h2>VECTOR / Long Days: keep the outline understated</h2>
+      <p>If you like visible texture but prefer a slimmer profile, begin with <a href="https://www.tavialab.com/collections/vector">VECTOR</a>. <a href="https://www.tavialab.com/products/vector-drift-low-profile-knit-slip-on">Vector Drift</a> pairs a fine lattice upper with a low-profile sole and a lace-free shape.</p>
+      <p>Drift is a useful styling starting point for tapered trousers, relaxed denim or shorts. Compared with Wave's sweeping sole, its proportions keep the visual emphasis lower and closer to the foot. The Long Days theme places it in an everyday routine; choose your pair by fit and preference, rather than treating the collection name as a comfort rating.</p>
+
+      <h2>ORBIT / Everyday Mobility: start with a familiar lace-up</h2>
+      <p><a href="https://www.tavialab.com/collections/orbit">ORBIT</a> combines textile uppers and adjustable laces with distinctive lattice soles. The construction brings a familiar sneaker shape together with a different foundation.</p>
+      <p><a href="https://www.tavialab.com/products/orbit-form-sculpted-sole-knit-sneaker">Orbit Form</a> pairs a textured knit upper and adjustable laces with a sculpted 3D-printed lattice sole. Try it with denim, chinos or relaxed tailoring for commutes, casual workdays and weekends.</p>
+
+      <h2>MODULE: bring the idea into your space</h2>
+      <p>The same interest in structure extends beyond footwear. Explore <a href="https://www.tavialab.com/collections/module">MODULE</a> for accessories designed for everyday spaces.</p>
+
+      <h2>Make your shortlist</h2>
+      <p>Choose ATLAS for a sculptural focal point, OASIS for an open-back shape, VECTOR for a low-profile slip-on, or ORBIT for a textile lace-up with a lattice sole. Then open the individual product page to compare views, sizing information and current availability. If the size information leaves you unsure, <a href="https://www.tavialab.com/pages/contact">contact TAVIA</a> before ordering.</p>
+    {%- when 'oasis-halo-vs-cove-vs-loom-how-to-choose-tavia-lab' -%}
+      <p>Halo and Loom are easy-on OASIS styles for the slower parts of your day. Both have open heels and visible printed lattice. The choice comes down to how much toe coverage you want.</p>
+      <p>Choose Halo for a broad open toe. Choose Loom for a covered toe and an easy, open-back mule shape.</p>
+
+      <h2>The differences at a glance</h2>
+      <div class="tavia-journal__table-wrap" role="region" aria-label="Oasis Halo and Loom compared by visible design" tabindex="0"><table>
+      <caption>Oasis Halo and Loom compared by visible design</caption>
+      <thead><tr>
+      <th scope="col">Detail</th>
+      <th scope="col">Halo</th>
+      <th scope="col">Loom</th>
+      </tr></thead>
+      <tbody>
+      <tr>
+      <th scope="row">Toe shape</th>
+      <td>Broad open toe</td>
+      <td>Closed-toe outline</td>
+      </tr>
+      <tr>
+      <th scope="row">Heel</th>
+      <td>Open back</td>
+      <td>Open back</td>
+      </tr>
+      <tr>
+      <th scope="row">Overall look</th>
+      <td>Rounded, open slide</td>
+      <td>Understated mule</td>
+      </tr>
+      <tr>
+      <th scope="row">Fastening</th>
+      <td>No laces or straps</td>
+      <td>No laces or straps</td>
+      </tr>
+      <tr>
+      <th scope="row">Choose it for</th>
+      <td>A more exposed-toe look</td>
+      <td>Covered toes and a clean profile</td>
+      </tr>
+      </tbody>
+      </table></div>
+
+      <h2>Oasis Halo: an open slide with a sculptural outline</h2>
+      <p><a href="https://www.tavialab.com/products/oasis-halo-open-knit-slide">Oasis Halo</a> has a broad toe opening. The curved upper frames the front of the foot while leaving the toes visibly exposed, and the open heel keeps the slide shape simple.</p>
+      <p>Choose Halo if the open-toe look is part of what you enjoy about a slide. Its rounded proportions give it presence even with a plain outfit. Shorts, loose trousers and a simple tee are easy styling starting points; an above-the-ankle hem leaves the whole shape visible.</p>
+
+      <h2>Oasis Loom: a closed-toe mule with an open heel</h2>
+      <p><a href="https://www.tavialab.com/products/oasis-loom-closed-toe-knit-mule">Oasis Loom</a> closes the front outline while keeping the back open. A fine, repeating lattice wraps around the rounded toe, giving it texture within a comparatively understated mule shape.</p>
+      <p>Choose Loom if you like covered toes and a clean line under trousers. It pairs naturally with wide-leg pants, straight denim or shorts. The closed-toe outline describes the silhouette: the upper itself still has lattice openings, rather than a solid, sealed surface.</p>
+
+      <h2>Let your usual outfits help you choose</h2>
+      <p>Pick Halo if you reach for open slides with shorts or loose trousers. Pick Loom if you prefer more coverage and a clean line under a trouser hem.</p>
+
+      <h2>Check the individual fit before you decide</h2>
+      <p>A shared collection name does not tell you how each shape will fit your foot. Compare the current sizing information on the page for the model you choose. If you need help with the fit, <a href="https://www.tavialab.com/pages/contact">contact TAVIA</a> with your measurements and the product name before ordering.</p>
+      <p>Ready to compare the full silhouettes? <a href="https://www.tavialab.com/collections/oasis">Explore OASIS</a> and choose the toe coverage that suits your everyday style.</p>
+    {%- when '3d-printed-footwear-lattice-and-textile-uppers-tavia-lab' -%}
+      <p>Look at a TAVIA shoe from the side and you will notice the spaces as much as the surface: openings, connected cells and a structure with visible depth. Look at another pair and you may see a familiar textile upper above that lattice sole.</p>
+      <p>Both belong in a 3D-printed footwear collection. To understand the difference, it helps to separate three things: the manufacturing method, the shape of the structure and the construction of the upper.</p>
+
+      <h2>3D printing describes how a part is made</h2>
+      <p>At a general level, additive manufacturing builds a three-dimensional part from a digital design through successive layers. The <a href="https://www.nist.gov/additive-manufacturing/what-additive-manufacturing">National Institute of Standards and Technology explains this manufacturing approach</a> in its introduction to additive manufacturing.</p>
+      <p>That tells you something about the process used to make a part. To understand a finished shoe, the next question is which part uses that process: a printed sole beneath a textile upper is a different construction from a shoe with lattice extending across the upper itself.</p>
+
+      <h2>A lattice describes the structure</h2>
+      <p>A lattice is a network of connected elements with spaces between them. In TAVIA footwear, that network can be a prominent part of the appearance. You can follow the pattern around the toe, along the side or beneath the foot.</p>
+      <p>The patterns vary by model. <a href="https://www.tavialab.com/products/atlas-wave-sculpted-sole-knit-slip-on">Atlas Wave</a> uses sweeping, wave-like openings and sculpted contours. <a href="https://www.tavialab.com/products/oasis-loom-closed-toe-knit-mule">Oasis Loom</a> presents a finer repeating pattern within a closed-toe mule outline. Looking at the full shoe alongside a detail view helps you see how the pattern contributes to the overall shape.</p>
+
+      <h2>Printed lattice across the upper: a continuous visual form</h2>
+      <p>In Wave and the OASIS designs, the lattice is visible across the upper as well as in the lower structure. This creates a continuous visual language from the top of the shoe to its base.</p>
+      <p>The front opening changes how the lattice surrounds the foot. <a href="https://www.tavialab.com/products/oasis-halo-open-knit-slide">Oasis Halo</a> frames a broad open toe, while <a href="https://www.tavialab.com/products/oasis-loom-closed-toe-knit-mule">Oasis Loom</a> covers the toes with a repeating lattice upper. Both have an open heel.</p>
+
+      <h2>Textile above, printed lattice below: the ORBIT approach</h2>
+      <p><a href="https://www.tavialab.com/collections/orbit">ORBIT</a> takes another route. The upper and sole use different constructions, bringing a textile sneaker shape together with a lattice foundation.</p>
+      <p><a href="https://www.tavialab.com/products/orbit-form-sculpted-sole-knit-sneaker">Orbit Form</a> pairs a textured knit upper and adjustable laces with a 3D-printed lattice sole. The knit is part of the textile upper, and the printed structure is visible in the sole below.</p>
+
+      <p>For someone who already enjoys a lace-up, this combination offers a familiar way to explore a different sole structure.</p>
+
+      <h2>Read the details as well as the name</h2>
+      <p>A repeating lattice can look knit-like in a photograph. That appearance alone does not establish that it is made from knitted yarn. Use the product's construction details to distinguish a printed pattern from a textile upper.</p>
+      <p>Likewise, open geometry tells you where openings are visible. Claims about cooling, cushioning, durability or other performance qualities need product-specific evidence. The structure is a useful thing to look at; how a particular pair fits and feels is another part of the buying decision.</p>
+
+      <h2>Choose the construction you want to wear</h2>
+      <p>Explore <a href="https://www.tavialab.com/collections/atlas">ATLAS</a> for an expressive sculptural slip-on, <a href="https://www.tavialab.com/collections/oasis">OASIS</a> for open-back lattice shapes, or ORBIT for a textile lace-up over a lattice sole. Compare the full silhouette, the upper and the fastening together. Those details make the manufacturing idea easier to connect to your own wardrobe.</p>
+  {%- endcase -%}
+{%- endif -%}
+{%- endif -%}

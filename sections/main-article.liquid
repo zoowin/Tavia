@@ -1,6 +1,15 @@
 {{ 'section-blog-post.css' | asset_url | stylesheet_tag }}
 {{ 'tavia-journal.css' | asset_url | stylesheet_tag }}
 
+{%- capture journal_body -%}{%- render 'tavia-journal-article', entry: article -%}{%- endcapture -%}
+{%- capture journal_title -%}{%- render 'tavia-journal-article', entry: article, field: 'title' -%}{%- endcapture -%}
+{%- capture journal_excerpt -%}{%- render 'tavia-journal-article', entry: article, field: 'excerpt' -%}{%- endcapture -%}
+{%- liquid
+  assign article_body = journal_body | default: article.content
+  assign article_title = journal_title | default: article.title
+  assign article_excerpt = journal_excerpt | default: article.excerpt
+-%}
+
 <article class="article-template tavia-journal tavia-journal-post">
   <div class="tavia-journal-post__back"><a href="{{ blog.url }}" class="tavia-journal__text-link"><span aria-hidden="true">←</span> {{ 'blogs.article.back_to_blog' | t }} / {{ blog.title | escape }}</a></div>
   {%- for block in section.blocks -%}
@@ -51,7 +60,7 @@
           <h1
             class="article-template__title"
           >
-            {{ article.title | escape }}
+            {{ article_title | escape }}
           </h1>
           {%- if block.settings.blog_show_date -%}
             <span class="circle-divider caption-with-letter-spacing">
@@ -63,8 +72,8 @@
               <span>{{ article.author }}</span>
             </span>
           {%- endif -%}
-          {%- if block.settings.show_excerpt and article.excerpt != blank -%}
-            <p class="tavia-journal-post__excerpt">{{ article.excerpt | strip_html | escape }}</p>
+          {%- if block.settings.show_excerpt and article_excerpt != blank -%}
+            <p class="tavia-journal-post__excerpt">{{ article_excerpt | strip_html | escape }}</p>
           {%- endif -%}
         </header>
 
@@ -73,12 +82,12 @@
           class="article-template__content page-width page-width--narrow rte{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
           {{ block.shopify_attributes }}
         >
-          {{ article.content }}
+          {{ article_body }}
         </div>
 
       {%- when 'related_products' -%}
         <div {{ block.shopify_attributes }}>
-          {%- render 'tavia-journal-products', entry: article, selected_products: block.settings.products, heading: block.settings.heading -%}
+          {%- render 'tavia-journal-products', entry: article, article_body: article_body, selected_products: block.settings.products, heading: block.settings.heading -%}
         </div>
       {%- when 'related_articles' -%}
         {%- if blog.articles_count > 1 -%}
@@ -304,7 +313,23 @@
 </article>
 
 <script type="application/ld+json">
-  {{ article | structured_data }}
+  {%- if journal_body == blank -%}
+    {{ article | structured_data }}
+  {%- else -%}
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "@id": {{ article.url | append: '#article' | json }},
+      "mainEntityOfPage": { "@type": "WebPage", "@id": {{ canonical_url | json }} },
+      "headline": {{ article_title | json }},
+      "description": {{ article_excerpt | strip_html | json }},
+      "articleBody": {{ article_body | strip_html | strip | json }},
+      {% if article.image %}"image": {{ article.image | image_url: width: 1920 | prepend: 'https:' | json }},{% endif %}
+      "datePublished": {{ article.published_at | date: '%Y-%m-%dT%H:%M:%S%:z' | json }},
+      "author": { "@type": "Person", "name": {{ article.author | json }} },
+      "publisher": { "@type": "Organization", "name": {{ shop.name | json }} }
+    }
+  {%- endif -%}
 </script>
 
 {% javascript %}

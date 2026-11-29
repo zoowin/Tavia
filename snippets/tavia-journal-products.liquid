@@ -1,12 +1,13 @@
 {% doc %}
   @param {article} entry - Article whose product links provide fallback recommendations.
+  @param {string} article_body - Rendered article HTML for finding related products.
   @param {product[]} [selected_products] - Optional merchant-selected products.
   @param {string} heading - Editable section heading.
 {% enddoc %}
 {%- liquid
   assign shown_handles = '|'
   assign product_count = 0
-  assign product_segments = entry.content | split: '/products/'
+  assign product_segments = article_body | split: '/products/'
 -%}
 {%- capture product_cards -%}
   {%- for product_segment in product_segments offset: 1 limit: 20 -%}
