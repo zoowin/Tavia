@@ -257,8 +257,9 @@
       "settings": {
         "color_scheme": "",
         "heading": "Find your first pair",
-        "link_label": "View all",
-        "link": "shopify://collections/all",
+        "link_label": "Buying guide",
+        "link": "/blogs/news/find-your-tavia-a-guide-to-atlas-oasis-vector-and-orbit",
+        "show_link_on_mobile": true,
         "enable_quick_add": true,
         "quick_add_label": "Add to cart",
         "padding_top": 0,
