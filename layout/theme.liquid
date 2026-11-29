@@ -22,8 +22,8 @@
     {%- if request.page_type == 'article' -%}
       {%- capture journal_title -%}{%- render 'tavia-journal-article', entry: article, field: 'title' -%}{%- endcapture -%}
       {%- capture journal_excerpt -%}{%- render 'tavia-journal-article', entry: article, field: 'excerpt' -%}{%- endcapture -%}
-      {%- assign storefront_title = journal_title | default: page_title -%}
-      {%- assign storefront_description = journal_excerpt | default: page_description -%}
+      {%- assign storefront_title = journal_title | strip | default: page_title -%}
+      {%- assign storefront_description = journal_excerpt | strip | default: page_description -%}
     {%- endif -%}
 
     <title>

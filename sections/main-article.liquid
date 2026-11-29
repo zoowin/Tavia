@@ -5,9 +5,15 @@
 {%- capture journal_title -%}{%- render 'tavia-journal-article', entry: article, field: 'title' -%}{%- endcapture -%}
 {%- capture journal_excerpt -%}{%- render 'tavia-journal-article', entry: article, field: 'excerpt' -%}{%- endcapture -%}
 {%- liquid
+  assign journal_body = journal_body | strip
+  assign journal_title = journal_title | strip
   assign article_body = journal_body | default: article.content
   assign article_title = journal_title | default: article.title
-  assign article_excerpt = journal_excerpt | default: article.excerpt
+  assign article_excerpt = journal_excerpt | strip | default: article.excerpt
+  assign article_cover_alt = article.image.alt
+  if journal_title != blank
+    assign article_cover_alt = 'tavia.journal.oasis_cover_alt' | t
+  endif
 -%}
 
 <article class="article-template tavia-journal tavia-journal-post">
@@ -46,7 +52,7 @@
                 fetchpriority="high"
                 width="{{ article.image.width }}"
                 height="{{ article.image.height }}"
-                alt="{{ article.image.alt | escape }}"
+                alt="{{ article_cover_alt | escape }}"
               >
             </div>
           </div>

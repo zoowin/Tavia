@@ -11,8 +11,9 @@
 {%- capture journal_excerpt -%}{%- render 'tavia-journal-article', entry: entry, field: 'excerpt' -%}{%- endcapture -%}
 {%- liquid
   assign card_heading_tag = heading_tag | default: 'h2'
+  assign journal_title = journal_title | strip
   assign card_title = journal_title | default: entry.title
-  assign card_excerpt = journal_excerpt | default: entry.excerpt | strip_html | strip
+  assign card_excerpt = journal_excerpt | strip | default: entry.excerpt | strip_html | strip
   if card_excerpt == blank
     assign card_excerpt = entry.content | strip_html | truncatewords: 28
   endif
@@ -21,6 +22,9 @@
     assign image_loading = 'eager'
   endif
   assign cover_alt = entry.image.alt | default: card_title
+  if journal_title != blank
+    assign cover_alt = 'tavia.journal.oasis_cover_alt' | t
+  endif
 -%}
 <article class="tavia-journal-card">
   {%- if show_image and entry.image -%}
