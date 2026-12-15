@@ -1,0 +1,303 @@
+{{ 'tavia-creators.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<div class="tcr" id="Creators-{{ section.id }}">
+  <div class="tcr-hero">
+    <picture>
+      {% if s.mobile != blank %}
+        <source media="(max-width: 749px)" srcset="{{ s.mobile | image_url: width: 1080 }}">
+      {% endif %}
+      {% if s.hero != blank %}
+        {{ s.hero | image_url: width: 2560 | image_tag: widths: '750, 1200, 1600, 2000, 2560', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: '' }}
+      {% else %}
+        <img src="{{ 'tavia-creators.jpg' | asset_url }}" width="1942" height="809" fetchpriority="high" alt="">
+      {% endif %}
+    </picture>
+    <div class="tcr-copy">
+      <div class="tcr-label">{{ s.label | escape }}</div>
+      <h1>{{ s.title | escape | newline_to_br }}</h1>
+      <p>{{ s.intro | escape }}</p>
+      <a class="tcr-link" href="#creator-apply">{{ s.button | escape }} <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+  <div class="tcr-perks">
+    {% for i in (1..3) %}
+      {%- assign key = 'perk' | append: i -%}
+      {%- assign note = key | append: '_note' -%}
+      <div><strong>{{ s[key] | escape }}</strong><p>{{ s[note] | escape }}</p></div>
+    {% endfor %}
+  </div>
+  <div class="tcr-gallery">
+    <h2>{{ s.gallery_title | escape }}</h2>
+    <div class="tcr-grid">
+      {% for i in (1..4) %}
+        {%- assign key = 'photo' | append: i -%}
+        {%- assign caption = key | append: '_caption' -%}
+        <figure>
+          {% if s[key] != blank %}
+            {{ s[key] | image_url: width: 1080 | image_tag: widths: '320, 540, 800, 1080', sizes: '(max-width: 749px) 48vw, 24vw', loading: 'lazy' }}
+          {% else %}
+            {%- assign photo = 'tavia-creators-' | append: i | append: '.jpg' -%}
+            <img src="{{ photo | asset_url }}" alt="{{ s[caption] | escape }}" width="800" height="1000" loading="lazy">
+          {% endif %}
+          <figcaption>0{{ i }} / {{ s[caption] | escape }}</figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="tcr-row">
+    <h2>{{ s.steps_title | escape }}</h2>
+    <ol>
+      {% for i in (1..3) %}
+        {%- assign key = 'step' | append: i -%}
+        {%- assign note = key | append: '_note' -%}
+        <li><span aria-hidden="true">0{{ i }}</span><div><h3>{{ s[key] | escape }}</h3><p>{{ s[note] | escape }}</p></div></li>
+      {% endfor %}
+    </ol>
+  </div>
+  <div class="tcr-row tcr-faq">
+    <h2>{{ s.faq_title | escape }}</h2>
+    <div>
+      {% for block in section.blocks %}
+        {% if block.type == 'question' %}
+          <details {{ block.shopify_attributes }}>
+            <summary>{{ block.settings.question | escape }}</summary>
+            <p>{{ block.settings.answer | escape }}</p>
+          </details>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+  <div id="creator-apply" class="tcr-apply">
+    <h2>{{ s.outro | escape }}</h2>
+    {% for block in section.blocks %}
+      {% if block.type == '@app' %}
+        {% render block %}
+      {% endif %}
+    {% endfor %}
+  </div>
+</div>
+<script>
+  (() => {
+    const root = document.getElementById('Creators-{{ section.id }}');
+    const apply = root.querySelector('.tcr-apply a.collabs-page__cta-main[href]');
+    if (apply) root.querySelector('.tcr-link').href = apply.href;
+  })();
+</script>
+{% schema %}
+{
+  "name": "Tavia creator program",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Hero"
+    },
+    {
+      "type": "image_picker",
+      "id": "hero",
+      "label": "Desktop image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile",
+      "label": "Mobile image"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Eyebrow",
+      "default": "Creator program"
+    },
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Heading",
+      "default": "Create with\nTavia Lab."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Introduction",
+      "default": "Show us how you style 3D-printed footwear. Apply for a gifted pair and earn commission on sales."
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button",
+      "default": "Apply now"
+    },
+    {
+      "type": "header",
+      "content": "Creator benefits"
+    },
+    {
+      "type": "text",
+      "id": "perk1",
+      "label": "Heading 1",
+      "default": "One free pair"
+    },
+    {
+      "type": "textarea",
+      "id": "perk1_note",
+      "label": "Description 1",
+      "default": "Selected creators choose their style, size and color. We cover shipping."
+    },
+    {
+      "type": "text",
+      "id": "perk2",
+      "label": "Heading 2",
+      "default": "15% commission"
+    },
+    {
+      "type": "textarea",
+      "id": "perk2_note",
+      "label": "Description 2",
+      "default": "Earn on qualifying sales through your link or code."
+    },
+    {
+      "type": "text",
+      "id": "perk3",
+      "label": "Heading 3",
+      "default": "10% off"
+    },
+    {
+      "type": "textarea",
+      "id": "perk3_note",
+      "label": "Description 3",
+      "default": "Share a personal discount code with your audience."
+    },
+    {
+      "type": "header",
+      "content": "Gallery"
+    },
+    {
+      "type": "text",
+      "id": "gallery_title",
+      "label": "Gallery heading",
+      "default": "How would you wear yours?"
+    },
+    {
+      "type": "image_picker",
+      "id": "photo1",
+      "label": "Photo 1"
+    },
+    {
+      "type": "text",
+      "id": "photo1_caption",
+      "label": "Caption 1",
+      "default": "Off duty"
+    },
+    {
+      "type": "image_picker",
+      "id": "photo2",
+      "label": "Photo 2"
+    },
+    {
+      "type": "text",
+      "id": "photo2_caption",
+      "label": "Caption 2",
+      "default": "On the move"
+    },
+    {
+      "type": "image_picker",
+      "id": "photo3",
+      "label": "Photo 3"
+    },
+    {
+      "type": "text",
+      "id": "photo3_caption",
+      "label": "Caption 3",
+      "default": "Color play"
+    },
+    {
+      "type": "image_picker",
+      "id": "photo4",
+      "label": "Photo 4"
+    },
+    {
+      "type": "text",
+      "id": "photo4_caption",
+      "label": "Caption 4",
+      "default": "Street style"
+    },
+    {
+      "type": "header",
+      "content": "How it works"
+    },
+    {
+      "type": "text",
+      "id": "steps_title",
+      "label": "Section heading",
+      "default": "How it works"
+    },
+    {
+      "type": "text",
+      "id": "step1",
+      "label": "Heading 1",
+      "default": "Send us your idea"
+    },
+    {
+      "type": "textarea",
+      "id": "step1_note",
+      "label": "Description 1",
+      "default": "Share a recent video and tell us which pair you’d pick and how you’d film it. We review each application individually."
+    },
+    {
+      "type": "text",
+      "id": "step2",
+      "label": "Heading 2",
+      "default": "Choose your pair"
+    },
+    {
+      "type": "textarea",
+      "id": "step2_note",
+      "label": "Description 2",
+      "default": "If selected, use your gift invitation to choose one available pair in your size and preferred color."
+    },
+    {
+      "type": "text",
+      "id": "step3",
+      "label": "Heading 3",
+      "default": "Post your video"
+    },
+    {
+      "type": "textarea",
+      "id": "step3_note",
+      "label": "Description 3",
+      "default": "Within 14 days of delivery, post an original Reel, TikTok or YouTube Short showing the shoes on foot. Share your honest experience and clearly disclose the gifted pair and affiliate commission."
+    },
+    {
+      "type": "text",
+      "id": "faq_title",
+      "label": "FAQ heading",
+      "default": "Before you apply"
+    },
+    {
+      "type": "text",
+      "id": "outro",
+      "label": "Application heading",
+      "default": "Show us your style."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "@app"
+    },
+    {
+      "type": "question",
+      "name": "FAQ",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

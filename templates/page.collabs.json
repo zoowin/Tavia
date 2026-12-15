@@ -10,17 +10,49 @@
 {
   "sections": {
     "collabs": {
-      "type": "apps",
+      "type": "tavia-creators",
       "blocks": {
         "44667518-edaf-4442-b947-8d301710a8f7": {
           "type": "shopify://apps/collabs/blocks/application-page/54758706-9f25-4fa9-a553-64720a4c998b",
           "settings": {
             "heading": "Join the Tavia Lab community"
           }
+        },
+        "faq0": {
+          "type": "question",
+          "settings": {
+            "question": "Who should apply?",
+            "answer": "We’re looking for creators who film personal style, sneakers or everyday life. Show us a video that feels like you."
+          }
+        },
+        "faq1": {
+          "type": "question",
+          "settings": {
+            "question": "Is there a fixed fee?",
+            "answer": "This is a gifted collaboration with no fixed sponsorship fee. Selected creators receive a pair of shoes and can earn commission on qualifying sales."
+          }
+        },
+        "faq2": {
+          "type": "question",
+          "settings": {
+            "question": "Does applying guarantee a pair?",
+            "answer": "We review your work, audience and creative idea before sending a gift invitation. Availability depends on stock and delivery coverage."
+          }
+        },
+        "faq3": {
+          "type": "question",
+          "settings": {
+            "question": "What if I need more time to post?",
+            "answer": "Tell us your proposed posting date in your application so we can agree on timing before shipping."
+          }
         }
       },
       "block_order": [
-        "44667518-edaf-4442-b947-8d301710a8f7"
+        "44667518-edaf-4442-b947-8d301710a8f7",
+        "faq0",
+        "faq1",
+        "faq2",
+        "faq3"
       ],
       "settings": {}
     }
