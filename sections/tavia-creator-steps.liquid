@@ -1,0 +1,72 @@
+{{ 'tavia-creators.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<div class="tcr" id="Creators-{{ section.id }}">
+  <div class="tcr-row">
+    <h2>{{ s.steps_title | escape }}</h2>
+    <ol>
+      {% for block in section.blocks %}
+        <li {{ block.shopify_attributes }}><span aria-hidden="true">{{ forloop.index | prepend: "0" }}</span><div><h3>{{ block.settings.heading | escape }}</h3><p>{{ block.settings.description | escape }}</p></div></li>
+      {% endfor %}
+    </ol>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Creator steps",
+  "settings": [
+    {
+      "type": "text",
+      "id": "steps_title",
+      "label": "Section heading",
+      "default": "How it works"
+    }
+  ],
+  "max_blocks": 9,
+  "presets": [
+    {
+      "name": "Creator steps",
+      "blocks": [
+        {
+          "type": "step",
+          "settings": {
+            "heading": "Send us your idea",
+            "description": "Share a recent video and tell us which pair you’d pick and how you’d film it. We review each application individually."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "heading": "Choose your pair",
+            "description": "If selected, use your gift invitation to choose one available pair in your size and preferred color."
+          }
+        },
+        {
+          "type": "step",
+          "settings": {
+            "heading": "Post your video",
+            "description": "Within 14 days of delivery, post an original Reel, TikTok or YouTube Short showing the shoes on foot. Share your honest experience and clearly disclose the gifted pair and affiliate commission."
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "step",
+      "name": "Step",
+      "settings": [
+        {
+          "type": "text",
+          "id": "heading",
+          "label": "Heading"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

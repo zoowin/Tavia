@@ -1,0 +1,83 @@
+{{ 'tavia-creators.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<div class="tcr" id="Creators-{{ section.id }}">
+  <div class="tcr-row tcr-faq">
+    <h2>{{ s.faq_title | escape }}</h2>
+    <div>
+      {% for block in section.blocks %}
+        {% if block.type == 'question' %}
+          <details {{ block.shopify_attributes }}>
+            <summary>{{ block.settings.question | escape }}</summary>
+            <p>{{ block.settings.answer | escape }}</p>
+          </details>
+        {% endif %}
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Creator FAQ",
+  "settings": [
+    {
+      "type": "text",
+      "id": "faq_title",
+      "label": "FAQ heading",
+      "default": "Before you apply"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Creator FAQ",
+      "blocks": [
+        {
+          "type": "question",
+          "settings": {
+            "question": "Who should apply?",
+            "answer": "We’re looking for creators who film personal style, sneakers or everyday life. Show us a video that feels like you."
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Is there a fixed fee?",
+            "answer": "This is a gifted collaboration with no fixed sponsorship fee. Selected creators receive a pair of shoes and can earn commission on qualifying sales."
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "Does applying guarantee a pair?",
+            "answer": "We review your work, audience and creative idea before sending a gift invitation. Availability depends on stock and delivery coverage."
+          }
+        },
+        {
+          "type": "question",
+          "settings": {
+            "question": "What if I need more time to post?",
+            "answer": "Tell us your proposed posting date in your application so we can agree on timing before shipping."
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "FAQ",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question"
+        },
+        {
+          "type": "textarea",
+          "id": "answer",
+          "label": "Answer"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

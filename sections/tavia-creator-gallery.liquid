@@ -1,0 +1,111 @@
+{{ 'tavia-creators.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<div class="tcr" id="Creators-{{ section.id }}">
+  <div class="tcr-gallery">
+    <h2>{{ s.gallery_title | escape }}</h2>
+    <div class="tcr-grid">
+      {% for block in section.blocks %}
+        <figure {{ block.shopify_attributes }}>
+          {% if block.settings.image != blank %}
+            {{ block.settings.image | image_url: width: 1080 | image_tag: widths: '320, 540, 800, 1080', sizes: '(max-width: 749px) 48vw, 24vw', loading: 'lazy' }}
+          {% else %}
+            {%- assign photo = 'tavia-creators-' | append: block.settings.fallback | append: '.jpg' -%}
+            <img src="{{ photo | asset_url }}" alt="{{ block.settings.caption | escape }}" width="800" height="1000" loading="lazy">
+          {% endif %}
+          <figcaption>0{{ forloop.index }} / {{ block.settings.caption | escape }}</figcaption>
+        </figure>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Creator gallery",
+  "settings": [
+    {
+      "type": "text",
+      "id": "gallery_title",
+      "label": "Gallery heading",
+      "default": "How would you wear yours?"
+    }
+  ],
+  "max_blocks": 4,
+  "presets": [
+    {
+      "name": "Creator gallery",
+      "blocks": [
+        {
+          "type": "photo",
+          "settings": {
+            "caption": "Off duty",
+            "fallback": "1"
+          }
+        },
+        {
+          "type": "photo",
+          "settings": {
+            "caption": "On the move",
+            "fallback": "2"
+          }
+        },
+        {
+          "type": "photo",
+          "settings": {
+            "caption": "Color play",
+            "fallback": "3"
+          }
+        },
+        {
+          "type": "photo",
+          "settings": {
+            "caption": "Street style",
+            "fallback": "4"
+          }
+        }
+      ]
+    }
+  ],
+  "blocks": [
+    {
+      "type": "photo",
+      "name": "Photo",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Image"
+        },
+        {
+          "type": "text",
+          "id": "caption",
+          "label": "Caption"
+        },
+        {
+          "type": "select",
+          "id": "fallback",
+          "label": "Default photo",
+          "options": [
+            {
+              "value": "1",
+              "label": "Blue slides"
+            },
+            {
+              "value": "2",
+              "label": "Train platform"
+            },
+            {
+              "value": "3",
+              "label": "Green mules"
+            },
+            {
+              "value": "4",
+              "label": "Bookshop"
+            }
+          ],
+          "default": "1"
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

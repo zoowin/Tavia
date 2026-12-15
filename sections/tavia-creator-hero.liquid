@@ -1,0 +1,86 @@
+{{ 'tavia-creators.css' | asset_url | stylesheet_tag }}
+{%- assign s = section.settings -%}
+<div class="tcr" id="Creators-{{ section.id }}">
+  <div class="tcr-hero">
+    <picture>
+      {% if s.mobile != blank %}
+        <source media="(max-width: 749px)" srcset="{{ s.mobile | image_url: width: 1080 }}">
+      {% endif %}
+      {% if s.hero != blank %}
+        {{ s.hero | image_url: width: 2560 | image_tag: widths: '750, 1200, 1600, 2000, 2560', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: '' }}
+      {% else %}
+        <img src="{{ 'tavia-creators.jpg' | asset_url }}" width="1942" height="809" fetchpriority="high" alt="">
+      {% endif %}
+    </picture>
+    <div class="tcr-copy">
+      <div class="tcr-label">{{ s.label | escape }}</div>
+      <h1>{{ s.title | escape | newline_to_br }}</h1>
+      <p>{{ s.intro | escape }}</p>
+      <a class="tcr-link" href="#creator-apply">{{ s.button | escape }} <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</div>
+{% schema %}
+{
+  "name": "Creator hero",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "hero",
+      "label": "Desktop image"
+    },
+    {
+      "type": "image_picker",
+      "id": "mobile",
+      "label": "Mobile image"
+    },
+    {
+      "type": "text",
+      "id": "label",
+      "label": "Eyebrow",
+      "default": "Creator program"
+    },
+    {
+      "type": "textarea",
+      "id": "title",
+      "label": "Heading",
+      "default": "Create with\nTavia Lab."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Introduction",
+      "default": "Show us how you style 3D-printed footwear. Apply for a gifted pair and earn commission on sales."
+    },
+    {
+      "type": "text",
+      "id": "button",
+      "label": "Button",
+      "default": "Apply now"
+    }
+  ],
+  "limit": 1,
+  "presets": [
+    {
+      "name": "Creator hero"
+    }
+  ]
+}
+{% endschema %}
+<script>
+  (() => {
+    function syncApplication() {
+      const button = document.querySelector('.tcr-hero .tcr-link');
+      if (!button) return;
+      const apply = document.querySelector('.tcr-apply a.collabs-page__cta-main[href]');
+      button.href = apply ? apply.href : '#creator-apply';
+      button.toggleAttribute('hidden', !apply && !window.Shopify?.designMode);
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', syncApplication, { once: true });
+    } else {
+      syncApplication();
+    }
+    if (window.Shopify?.designMode) document.addEventListener('shopify:section:load', syncApplication);
+  })();
+</script>
