@@ -802,8 +802,12 @@
         </modal-dialog>
       {%- endfor -%}
 
+      {%- assign option_names = product.options | join: ',' | downcase -%}
       {%- for block in section.blocks -%}
         {%- if block.type == 'variant_picker' -%}
+          {%- unless option_names contains 'size' or option_names contains '尺码' or option_names contains '尺寸' -%}
+            {%- continue -%}
+          {%- endunless -%}
           <modal-dialog id="SizeGuide-{{ section.id }}-{{ block.id }}" class="product-popup-modal tavia-size-modal">
             <div role="dialog" aria-modal="true" aria-label="{{ 'tavia_pdp.size_guide' | t }}" class="product-popup-modal__content" tabindex="-1">
               <button id="ModalClose-SizeGuide-{{ section.id }}-{{ block.id }}" type="button" class="product-popup-modal__toggle" aria-label="{{ 'accessibility.close' | t }}">

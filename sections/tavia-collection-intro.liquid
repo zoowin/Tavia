@@ -76,7 +76,7 @@
     {%- endif -%}
   </header>
 
-  {%- if has_benefits -%}
+  {%- if has_benefits and collection.all_products_count > 0 -%}
     <ul class="tavia-collection-benefits" role="list">
       {%- for index in (1..3) -%}
         {%- liquid

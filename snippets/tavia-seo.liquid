@@ -1,0 +1,112 @@
+{% doc %}
+  Use descriptive English defaults for generic Shopify titles and excerpts.
+  Preserve custom search listings, translated pages and Journal overrides.
+{% enddoc %}
+{%- liquid
+  assign storefront_title = page_title | strip
+  assign storefront_description = page_description | strip
+  assign language = request.locale.iso_code | split: '-' | first
+
+  if request.page_type == 'article'
+    capture journal_title
+      render 'tavia-journal-article', entry: article, field: 'title'
+    endcapture
+    capture journal_excerpt
+      render 'tavia-journal-article', entry: article, field: 'excerpt'
+    endcapture
+    assign storefront_title = journal_title | strip | default: storefront_title
+    assign storefront_description = journal_excerpt | strip | default: storefront_description
+  elsif language == 'en'
+    case request.page_type
+      when 'index'
+        if storefront_title == blank or storefront_title == shop.name
+          assign storefront_title = '3D-Printed Shoes, Slides & Sneakers'
+        endif
+        assign fallback_description = 'Shop Tavia Lab footwear, from sculpted 3D-printed slip-ons and open-back slides to knit sneakers with lattice soles. Compare styles and find your pair.'
+      when 'list-collections'
+        if storefront_title == 'Collections'
+          assign storefront_title = 'Explore 3D-Printed Footwear Collections'
+        endif
+        assign fallback_description = 'Compare Atlas and Vector slip-ons, Oasis slides and mules, and Orbit lace-up sneakers. Explore the shapes and materials behind each collection.'
+      when 'collection'
+        assign original_title = collection.title
+        assign original_description = collection.description | strip_html | strip
+        case collection.handle
+          when 'all'
+            assign fallback_title = 'Shop All 3D-Printed Shoes & Accessories'
+            assign fallback_description = 'Browse Tavia Lab slip-ons, slides, mules, knit sneakers and accessories. Compare styles, colors and prices across the full collection.'
+          when 'atlas'
+            assign fallback_title = 'Atlas | Sculptural 3D-Printed Slip-Ons'
+            assign fallback_description = 'Explore Atlas Wave, a lace-free slip-on with wave-shaped openings and a sculpted sole. See how the printed lattice flows from upper to sole.'
+          when 'oasis'
+            assign fallback_title = 'Oasis | 3D-Printed Slides & Closed-Toe Mules'
+            assign fallback_description = 'Compare the open-toe Halo slide with the closed-toe Loom mule. Both feature an open heel and a 3D-printed lattice. Choose your level of coverage.'
+          when 'vector'
+            assign fallback_title = 'Vector | Low-Profile 3D-Printed Slip-Ons'
+            assign fallback_description = 'Discover Vector Drift, a low-profile slip-on with a fine open lattice and a streamlined sole. Explore colors and sizes for everyday wear.'
+          when 'orbit'
+            assign fallback_title = 'Orbit | Knit Sneakers with 3D-Printed Soles'
+            assign fallback_description = 'Explore Orbit Form lace-up sneakers. A textured knit upper and adjustable laces sit above a sculpted 3D-printed lattice sole. See colors and sizes.'
+          when 'module'
+            assign fallback_title = 'Module | 3D-Printed Accessories'
+            assign fallback_description = 'Explore how Tavia Lab uses open lattice structures in everyday accessories and check the Module collection for current availability.'
+        endcase
+      when 'blog'
+        if blog.handle == 'news'
+          assign original_title = blog.title
+          assign fallback_title = 'Journal | 3D-Printed Footwear Guides'
+          assign fallback_description = 'Compare 3D-printed shoe styles, see how lattice and textile uppers differ, and choose between slides and mules with the Tavia Lab buying guides.'
+        endif
+      when 'page'
+        assign original_title = page.title
+        assign original_description = page.content | strip_html | strip
+        case page.handle
+          when 'collab'
+            assign fallback_title = 'Creator Program | 3D-Printed Footwear'
+            assign fallback_description = 'Show us how you style 3D-printed footwear. Apply to create videos for Tavia Lab, receive a gifted pair if selected and earn commission on qualifying sales.'
+          when 'contact'
+            assign fallback_description = 'Contact Tavia Lab for help choosing a style or size, checking an order or starting a return. Send us a message or email support@tavialab.com.'
+          when 'privacy-policy'
+            assign fallback_title = 'Privacy Policy'
+            assign fallback_description = 'Read how Tavia Lab collects, uses and shares personal information when you browse or shop, and learn about your privacy choices.'
+        endcase
+      when 'product'
+        if product.handle == 'tavia-squeeze-stress-ball'
+          assign original_description = product.description | strip_html | strip
+          assign fallback_description = 'Keep the Tavia Squeeze Stress Ball on your desk or in your bag. Its flexible, open lattice gives your hands something to squeeze during calls and screen breaks.'
+        endif
+    endcase
+
+    if fallback_title != blank and storefront_title == original_title
+      assign storefront_title = fallback_title
+    endif
+    if fallback_description != blank
+      assign excerpt = storefront_description | strip_newlines | remove: ' '
+      assign body_start = original_description | strip_newlines | remove: ' ' | slice: 0, excerpt.size
+      if storefront_description == blank or excerpt == body_start
+        assign storefront_description = fallback_description
+      endif
+    endif
+  endif
+
+  assign title_lower = storefront_title | downcase
+  assign shop_lower = shop.name | downcase
+  assign suffix = title_lower | slice: -8, 8
+  if suffix == ' | tavia' and shop_lower == 'tavia lab'
+    assign base_length = storefront_title.size | minus: 8
+    assign storefront_title = storefront_title | slice: 0, base_length
+  endif
+  assign first_word = title_lower | split: ' ' | first
+  unless title_lower contains shop_lower or first_word == 'tavia'
+    assign storefront_title = storefront_title | append: ' – ' | append: shop.name
+  endunless
+-%}
+<title>
+  {{- storefront_title | escape -}}
+  {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' | escape }}"{% endif -%}
+  {%- if current_page > 1 %} &ndash; Page {{ current_page }}{% endif -%}
+</title>
+{%- if storefront_description != blank %}
+  <meta name="description" content="{{ storefront_description | escape }}">
+{%- endif %}
+{% render 'meta-tags', title: storefront_title, description: storefront_description %}
