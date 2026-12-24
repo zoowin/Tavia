@@ -42,7 +42,7 @@
     <div class="tavia-collection-hero__content">
       <h1 class="tavia-collection-hero__heading" id="TaviaCollectionTitle-{{ section.id }}">
         <span class="tavia-collection-hero__name">{{ hero_title | escape }}</span>
-        {%- if profile.heading != blank -%}
+        {% if profile.heading != blank -%}
           <span class="tavia-collection-hero__theme">{{ profile.heading | escape }}</span>
         {%- endif -%}
       </h1>

@@ -67,6 +67,7 @@
           when 'contact'
             assign fallback_description = 'Contact Tavia Lab for help choosing a style or size, checking an order or starting a return. Send us a message or email support@tavialab.com.'
           when 'privacy-policy'
+            assign original_title = page.handle
             assign fallback_title = 'Privacy Policy'
             assign fallback_description = 'Read how Tavia Lab collects, uses and shares personal information when you browse or shop, and learn about your privacy choices.'
         endcase
